@@ -1,0 +1,137 @@
+Logistics Website (Planning Phase Only)
+
+### 🎯 Objective
+
+You are to **plan and design** (NOT implement yet) a modern **logistics & freight services website**.
+Your task in this phase is to **produce a detailed plan, wireframe descriptions, and sample content** for review and approval **before any code is written**.
+
+⚠️ **Do NOT build or generate production code yet.**
+
+---
+
+## 🛑 Important Instruction
+
+**This is a planning-only phase.**
+Wait for explicit approval before:
+
+* Creating files
+* Writing frontend or backend code
+* Initializing a project
+* Installing dependencies
+
+---
+
+## 🧠 Phase 1 Deliverables (Approval Required)
+
+You must present the following **in plain text and diagrams/descriptions only**:
+
+---
+
+## 1️⃣ Website Purpose & Target Audience
+
+* Core services (e.g., freight, last-mile delivery, warehousing, international shipping)
+* Target customers (B2B, B2C, enterprise, SMB)
+* Value proposition
+
+---
+
+## 2️⃣ Brand Direction (Draft)
+
+* Brand tone (professional, global, fast, secure, etc.)
+* Color palette suggestions
+* Typography direction
+* Logo concept ideas (textual descriptions only)
+
+---
+
+## 3️⃣ Sitemap & Page List
+
+Propose a sitemap such as:
+
+```
+Home
+About Us
+Services
+  – Freight Shipping
+  – Warehousing
+  – Last-Mile Delivery
+  – International Logistics
+Tracking
+Get a Quote
+Industries Served
+Case Studies
+Contact Us
+FAQ
+```
+
+Include a short purpose description for each page.
+
+---
+
+## 4️⃣ Homepage Layout (Wireframe Description)
+
+Describe:
+
+* Hero section (headline, CTA)
+* Key service highlights
+* Trust indicators (certifications, partners, stats)
+* Call-to-action flow
+* Footer contents
+
+(No images or code — text-only layout explanation.)
+
+---
+
+## 5️⃣ Feature Breakdown
+
+Describe planned features such as:
+
+* Shipment tracking (UI concept only)
+* Quote request form
+* Contact forms
+* Admin-managed content
+* Future expansion (dashboards, APIs, integrations)
+
+---
+
+## 6️⃣ Sample Copy (Draft Only)
+
+Provide **short sample text** for:
+
+* Homepage headline
+* Services section
+* About Us intro
+* Call-to-action buttons
+
+(No final copy; this is for tone review.)
+
+---
+
+## 7️⃣ Tech Stack Proposal (High-Level)
+
+Recommend (without implementing):
+
+* Frontend framework
+* Backend approach
+* Database
+* Hosting strategy
+* Security considerations
+
+---
+
+## 8️⃣ Open Questions for Approval
+
+End with:
+
+* 5–10 clarification questions needed before building
+* Any assumptions made
+
+---
+
+## ⏭️ Next Step Rule
+
+After presenting the plan:
+
+> **STOP and wait for approval.**
+> Do not proceed to implementation until explicitly told:
+> **“Approved — begin build.”**
