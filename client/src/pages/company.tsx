@@ -1,6 +1,8 @@
+import { Link } from "wouter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Target, Users, Award, TrendingUp } from "lucide-react";
 
 export default function CompanyPage() {
@@ -132,6 +134,28 @@ export default function CompanyPage() {
                 Serving 500+ clients globally with 50,000+ monthly shipments and a team of 2,000+ logistics professionals.
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* CTA Section */}
+        <div className="container mx-auto max-w-3xl text-center bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl p-12 border border-border mt-20">
+          <h2 className="text-3xl font-display font-bold mb-4">
+            Ready to Partner With Us?
+          </h2>
+          <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
+            Join hundreds of businesses who trust Vanguard Logistics to move their products around the world.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/quote">
+              <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white" data-testid="button-get-quote">
+                Get a Free Quote
+              </Button>
+            </Link>
+            <Link href="/contact">
+              <Button size="lg" variant="outline" data-testid="button-contact">
+                Contact Us
+              </Button>
+            </Link>
           </div>
         </div>
       </main>

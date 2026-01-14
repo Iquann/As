@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -126,12 +127,16 @@ export default function ServicesPage() {
             Our team of logistics experts is ready to design a tailored shipping strategy for your unique requirements.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white" asChild>
-              <a href="/quote" data-testid="button-get-quote">Get a Free Quote</a>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <a href="/contact" data-testid="button-contact">Contact Our Team</a>
-            </Button>
+            <Link href="/quote">
+              <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white" data-testid="button-get-quote">
+                Get a Free Quote
+              </Button>
+            </Link>
+            <Link href="/contact">
+              <Button size="lg" variant="outline" data-testid="button-contact">
+                Contact Our Team
+              </Button>
+            </Link>
           </div>
         </div>
       </main>
