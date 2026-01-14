@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowRight, Search, Globe } from "lucide-react";
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 
 export function Hero() {
   return (
@@ -63,10 +64,12 @@ export function Hero() {
                   className="pl-10 h-12 bg-transparent border-white/10 text-white placeholder:text-white/50 focus-visible:ring-secondary focus-visible:border-secondary"
                 />
               </div>
-              <Button size="lg" className="h-12 bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold px-8 shadow-lg shadow-orange-900/20">
-                Track Cargo
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
+              <Link href="/tracking">
+                <Button size="lg" className="h-12 bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold px-8 shadow-lg shadow-orange-900/20">
+                  Track Cargo
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
             </div>
             <div className="mt-3 flex justify-center gap-6 text-sm text-slate-400">
               <span>Recently Tracked:</span>

@@ -35,9 +35,11 @@ export function Navbar() {
           <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
             Sign In
           </Button>
-          <Button className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold">
-            Get a Quote
-          </Button>
+          <Link href="/quote">
+            <Button className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold">
+              Get a Quote
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile Nav */}
@@ -53,7 +55,9 @@ export function Navbar() {
                 <NavLinks />
                 <div className="flex flex-col gap-4 mt-auto">
                   <Button variant="outline" className="w-full">Sign In</Button>
-                  <Button className="w-full bg-secondary hover:bg-secondary/90">Get a Quote</Button>
+                  <Link href="/quote">
+                    <Button className="w-full bg-secondary hover:bg-secondary/90">Get a Quote</Button>
+                  </Link>
                 </div>
               </div>
             </SheetContent>
