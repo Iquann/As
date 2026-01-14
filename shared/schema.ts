@@ -42,6 +42,14 @@ export const users = pgTable("users", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const subscribers = pgTable("subscribers", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: text("email").notNull(),
+  trackingNumber: text("tracking_number").notNull(),
+  notifyOnStatusChange: text("notify_on_status_change").notNull().default("true"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export type TrackingEvent = {
   date: string;
   location: string;
@@ -74,3 +82,11 @@ export type Quote = typeof quotes.$inferSelect;
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+export const insertSubscriberSchema = createInsertSchema(subscribers).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertSubscriber = z.infer<typeof insertSubscriberSchema>;
+export type Subscriber = typeof subscribers.$inferSelect;

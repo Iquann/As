@@ -1,13 +1,16 @@
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Trash2, Edit } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { EditShipmentDialog } from "./EditShipmentDialog";
 import type { Shipment } from "@shared/schema";
 
 export function ShipmentsTable() {
   const queryClient = useQueryClient();
+  const [editingShipment, setEditingShipment] = useState<Shipment | null>(null);
 
   const { data: shipments, isLoading } = useQuery<Shipment[]>({
     queryKey: ["admin-shipments"],
@@ -35,6 +38,14 @@ export function ShipmentsTable() {
       "In Transit": "default",
       "Delivered": "secondary",
       "Pending": "outline",
+      "Processing": "default",
+      "Picked Up": "default",
+      "Out for Delivery": "default",
+      "Delayed": "destructive",
+      "On Hold": "outline",
+      "Customs Clearance": "outline",
+      "Exception": "destructive",
+      "Returned": "destructive",
     };
     return <Badge variant={variants[status] || "default"}>{status}</Badge>;
   };
@@ -82,7 +93,12 @@ export function ShipmentsTable() {
                 <TableCell>{shipment.estimatedDelivery}</TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
-                    <Button variant="ghost" size="icon" data-testid={`button-edit-${shipment.id}`}>
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      onClick={() => setEditingShipment(shipment)}
+                      data-testid={`button-edit-${shipment.id}`}
+                    >
                       <Edit className="h-4 w-4" />
                     </Button>
                     <Button 
@@ -101,6 +117,12 @@ export function ShipmentsTable() {
           </TableBody>
         </Table>
       </CardContent>
+      
+      <EditShipmentDialog 
+        shipment={editingShipment} 
+        open={!!editingShipment} 
+        onOpenChange={(open) => !open && setEditingShipment(null)} 
+      />
     </Card>
   );
 }

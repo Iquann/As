@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertShipmentSchema, insertQuoteSchema } from "@shared/schema";
+import { insertShipmentSchema, insertQuoteSchema, insertSubscriberSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 
 export async function registerRoutes(
@@ -44,6 +44,25 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error creating quote:", error);
       res.status(500).json({ error: "Failed to create quote" });
+    }
+  });
+  
+  // Subscribe to delivery notifications
+  app.post("/api/subscribe", async (req, res) => {
+    try {
+      const result = insertSubscriberSchema.safeParse(req.body);
+      
+      if (!result.success) {
+        return res.status(400).json({ 
+          error: fromZodError(result.error).toString() 
+        });
+      }
+      
+      const subscriber = await storage.createSubscriber(result.data);
+      res.status(201).json(subscriber);
+    } catch (error) {
+      console.error("Error creating subscriber:", error);
+      res.status(500).json({ error: "Failed to subscribe" });
     }
   });
   

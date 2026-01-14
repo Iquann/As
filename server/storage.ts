@@ -2,12 +2,15 @@ import {
   users, 
   shipments, 
   quotes,
+  subscribers,
   type User, 
   type InsertUser,
   type Shipment,
   type InsertShipment,
   type Quote,
-  type InsertQuote
+  type InsertQuote,
+  type Subscriber,
+  type InsertSubscriber
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -29,6 +32,10 @@ export interface IStorage {
   getAllQuotes(): Promise<Quote[]>;
   createQuote(quote: InsertQuote): Promise<Quote>;
   updateQuoteStatus(id: string, status: string): Promise<Quote | undefined>;
+  
+  // Subscribers
+  createSubscriber(subscriber: InsertSubscriber): Promise<Subscriber>;
+  getSubscribersByTrackingNumber(trackingNumber: string): Promise<Subscriber[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -67,7 +74,7 @@ export class DatabaseStorage implements IStorage {
   async createShipment(insertShipment: InsertShipment): Promise<Shipment> {
     const [shipment] = await db
       .insert(shipments)
-      .values(insertShipment)
+      .values(insertShipment as any)
       .returning();
     return shipment;
   }
@@ -107,6 +114,22 @@ export class DatabaseStorage implements IStorage {
       .where(eq(quotes.id, id))
       .returning();
     return quote || undefined;
+  }
+
+  // Subscribers
+  async createSubscriber(insertSubscriber: InsertSubscriber): Promise<Subscriber> {
+    const [subscriber] = await db
+      .insert(subscribers)
+      .values(insertSubscriber)
+      .returning();
+    return subscriber;
+  }
+
+  async getSubscribersByTrackingNumber(trackingNumber: string): Promise<Subscriber[]> {
+    return await db
+      .select()
+      .from(subscribers)
+      .where(eq(subscribers.trackingNumber, trackingNumber));
   }
 }
 
