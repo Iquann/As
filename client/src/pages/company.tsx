@@ -146,16 +146,12 @@ export default function CompanyPage() {
             Join hundreds of businesses who trust Vanguard Logistics to move their products around the world.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/quote">
-              <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white" data-testid="button-get-quote">
-                Get a Free Quote
-              </Button>
-            </Link>
-            <Link href="/contact">
-              <Button size="lg" variant="outline" data-testid="button-contact">
-                Contact Us
-              </Button>
-            </Link>
+            <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white" data-testid="button-get-quote" onClick={() => window.location.href = "/quote"}>
+              Get a Free Quote
+            </Button>
+            <Button size="lg" variant="outline" data-testid="button-contact" onClick={() => window.location.href = "/contact"}>
+              Contact Us
+            </Button>
           </div>
         </div>
       </main>
